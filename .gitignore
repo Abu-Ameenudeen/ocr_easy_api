@@ -23,3 +23,7 @@ logs/
 # OS
 .DS_Store
 Thumbs.db
+
+# Ignore test sample files, but keep the folder
+test_samples/*
+!test_samples/.keep
