@@ -50,6 +50,11 @@ async def ocr_image(file: UploadFile = File(...)):
         result_file = os.path.join(RESULTS_DIR, f"{timestamp}_{file.filename}.json")
         with open(result_file, "w", encoding="utf-8") as f:
             json.dump(result_data, f, indent=2)
+            
+        # Save plain text to TXT file
+        txt_file = os.path.join(RESULTS_DIR, f"{timestamp}_{file.filename}.txt")
+        with open(txt_file, "w", encoding="utf-8") as f:
+            f.write(extracted_text)
 
         # Log success
         logging.info(f"OCR successful: {file.filename} → {result_file}")
